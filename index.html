@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kim Jisoo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── 토큰 ──────────────────────────────── */
+    :root {
+      --white:   #FFFFFF;
+      --black:   #0C0C0C;
+      --mid:     #888888;
+      --light:   #F4F4F2;
+      --rule:    #E0E0DC;
+      --font-d:  'Cormorant', 'Noto Serif KR', Georgia, serif;
+      --font-s:  'Syne', sans-serif;
+      --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ── 리셋 ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-s);
+      -webkit-font-smoothing: antialiased;
+      cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── 커스텀 커서 ────────────────────────── */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--black);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.2s;
+    }
+    .cursor.hovered {
+      width: 36px; height: 36px;
+      background: transparent;
+      border: 1.5px solid var(--black);
+    }
+    @media (hover: none) { .cursor { display: none; } body { cursor: auto; } }
+
+    /* ── 내비게이션 ─────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 clamp(20px, 4vw, 52px);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-color: var(--rule);
+    }
+    .nav__logo {
+      font-family: var(--font-s);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3vw, 40px);
+      list-style: none;
+    }
+    .nav__links li { position: relative; }
+    .nav__links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav__links a.active { color: var(--black); }
+    .nav__links a.active::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: var(--black);
+      border-radius: 50%;
+    }
+    .nav__links a:not(.active):hover { color: var(--black); }
+
+    /* ── 히어로 ─────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      padding: 52px clamp(20px, 4vw, 52px) clamp(40px, 6vw, 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__year {
+      position: absolute;
+      top: calc(52px + 24px);
+      right: clamp(20px, 4vw, 52px);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid);
+      writing-mode: vertical-rl;
+    }
+    .hero__display {
+      line-height: 0.92;
+      margin-bottom: 40px;
+    }
+    .hero__line {
+      display: block;
+      font-family: var(--font-d);
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(72px, 16.5vw, 200px);
+      letter-spacing: -0.02em;
+      overflow: hidden;
+    }
+    .hero__line span {
+      display: block;
+      transform: translateY(110%);
+      animation: slideUp 1s var(--ease) forwards;
+    }
+    .hero__line:nth-child(2) span { animation-delay: 0.12s; }
+
+    .hero__meta {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+    }
+    .hero__role {
+      font-size: clamp(0.78rem, 1.6vw, 0.95rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex: 1;
+    }
+    .hero__location {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── 공통 섹션 ─────────────────────────── */
+    section {
+      padding: clamp(60px, 10vw, 100px) clamp(20px, 4vw, 52px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: clamp(40px, 6vw, 64px);
+    }
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .section-count {
+      font-family: var(--font-d);
+      font-size: 0.9rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--mid);
+    }
+
+    /* ── Work 리스트 ────────────────────────── */
+    .work-list { list-style: none; }
+    .work-item {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: baseline;
+      gap: 0 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.25s;
+      cursor: none;
+      position: relative;
+    }
+    .work-item:first-child { border-top: 1px solid var(--rule); }
+    .work-item:hover { background: var(--light); padding-left: 12px; padding-right: 12px; margin: 0 -12px; }
+
+    .work-item__num {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      padding-top: 6px;
+    }
+    .work-item__body {}
+    .work-item__title {
+      font-family: var(--font-d);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      transition: letter-spacing 0.3s var(--ease);
+    }
+    .work-item:hover .work-item__title { letter-spacing: 0.01em; }
+    .work-item__tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .work-item__tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .work-item__right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .work-item__year {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+    }
+    .work-item__arrow {
+      opacity: 0;
+      transform: translate(-6px, 0);
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+      font-size: 1rem;
+    }
+    .work-item:hover .work-item__arrow { opacity: 1; transform: translate(0, 0); }
+
+    /* ── Profile ─────────────────────────────── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+    .profile__bio {
+      font-family: var(--font-d);
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+    }
+    .profile__detail { padding-top: 4px; }
+    .profile__skills-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .profile__skills {
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 2.0;
+      color: var(--black);
+    }
+    .profile__skills span {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      margin: 3px 3px 3px 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .profile__skills span:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* ── Contact ─────────────────────────────── */
+    #contact { border-bottom: none; text-align: left; }
+    .contact__heading {
+      font-family: var(--font-d);
+      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.05;
+      margin-bottom: clamp(32px, 5vw, 56px);
+      max-width: 680px;
+    }
+    .contact__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact__link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: padding-left 0.25s var(--ease);
+    }
+    .contact__link-item:first-child { border-top: 1px solid var(--rule); }
+    .contact__link-item:hover { padding-left: 12px; }
+    .contact__link-item a {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .contact__link-item:hover a { color: var(--mid); }
+    .contact__link-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── 푸터 ────────────────────────────────── */
+    .footer {
+      padding: 24px clamp(20px, 4vw, 52px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer__copy {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .footer__back {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer__back:hover { color: var(--black); }
+
+    /* ── 애니메이션 ─────────────────────────── */
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .hero__year  { animation: fadeIn 1s ease 0.6s both; }
+    .hero__meta  { animation: fadeIn 0.8s ease 0.7s both; }
+    .nav         { animation: fadeIn 0.6s ease 0.1s both; }
+
+    /* ── Reveal on scroll ───────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* ── 모바일 ──────────────────────────────── */
+    @media (max-width: 640px) {
+      .profile-grid { grid-template-columns: 1fr; gap: 36px; }
+      .work-item { grid-template-columns: 28px 1fr auto; }
+      .hero__year { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 커스텀 커서 -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- 내비게이션 -->
+  <nav class="nav" id="nav" aria-label="주 내비게이션">
+    <a href="#" class="nav__logo" aria-label="홈으로">K·J</a>
+    <ul class="nav__links">
+      <li><a href="#work" class="nav-link" data-section="work">Work</a></li>
+      <li><a href="#profile" class="nav-link" data-section="profile">Profile</a></li>
+      <li><a href="#contact" class="nav-link active" data-section="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- 히어로 -->
+  <header class="hero" id="home">
+    <span class="hero__year" aria-hidden="true">Frontend Dev — 2026</span>
+    <div class="hero__display" aria-label="Kim Jisoo">
+      <span class="hero__line"><span>Kim</span></span>
+      <span class="hero__line"><span>Jisoo.</span></span>
+    </div>
+    <div class="hero__meta">
+      <span class="hero__role">프론트엔드 개발자</span>
+      <span class="hero__location">Seoul, Korea</span>
+    </div>
+  </header>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="section-top reveal">
+      <span class="section-label">Selected Work</span>
+      <span class="section-count">03 projects</span>
+    </div>
+    <ul class="work-list" role="list">
+
+      <li class="work-item reveal reveal-delay-1" role="listitem">
+        <span class="work-item__num" aria-hidden="true">01</span>
+        <div class="work-item__body">
+          <h2 class="work-item__title">Readlog</h2>
+          <div class="work-item__tags">
+            <span class="work-item__tag">Mobile App</span>
+            <span class="work-item__tag">React Native</span>
+          </div>
+        </div>
+        <div class="work-item__right">
+          <span class="work-item__year">2024</span>
+          <span class="work-item__arrow" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+      <li class="work-item reveal reveal-delay-2" role="listitem">
+        <span class="work-item__num" aria-hidden="true">02</span>
+        <div class="work-item__body">
+          <h2 class="work-item__title">B2B Dashboard</h2>
+          <div class="work-item__tags">
+            <span class="work-item__tag">Design System</span>
+            <span class="work-item__tag">React · TypeScript</span>
+          </div>
+        </div>
+        <div class="work-item__right">
+          <span class="work-item__year">2024</span>
+          <span class="work-item__arrow" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+      <li class="work-item reveal reveal-delay-3" role="listitem">
+        <span class="work-item__num" aria-hidden="true">03</span>
+        <div class="work-item__body">
+          <h2 class="work-item__title">Drafto</h2>
+          <div class="work-item__tags">
+            <span class="work-item__tag">AI SaaS</span>
+            <span class="work-item__tag">Next.js · Claude API</span>
+          </div>
+        </div>
+        <div class="work-item__right">
+          <span class="work-item__year">2023</span>
+          <span class="work-item__arrow" aria-hidden="true">→</span>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <div class="section-top reveal">
+      <span class="section-label">Profile</span>
+    </div>
+    <div class="profile-grid">
+      <p class="profile__bio reveal">
+        사용자 경험을 코드로 번역하는 개발자. 읽기 쉬운 인터페이스와 유지보수 가능한 구조를 함께 만드는 일을 합니다.
+      </p>
+      <div class="profile__detail reveal reveal-delay-1">
+        <p class="profile__skills-label">기술 스택</p>
+        <div class="profile__skills">
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Next.js</span>
+          <span>Node.js</span>
+          <span>Figma</span>
+          <span>Tailwind CSS</span>
+          <span>Supabase</span>
+          <span>GraphQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-top reveal">
+      <span class="section-label">Contact</span>
+    </div>
+    <h2 class="contact__heading reveal">
+      함께 만들어갈<br>프로젝트가<br>있으신가요?
+    </h2>
+    <div class="contact__links reveal reveal-delay-1">
+      <div class="contact__link-item">
+        <span class="contact__link-label">Email</span>
+        <a href="mailto:jisoo@example.com">jisoo@example.com</a>
+      </div>
+      <div class="contact__link-item">
+        <span class="contact__link-label">GitHub</span>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/kimjisoo</a>
+      </div>
+      <div class="contact__link-item">
+        <span class="contact__link-label">LinkedIn</span>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">linkedin.com/in/kimjisoo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <span class="footer__copy">© 2026 Kim Jisoo</span>
+    <a href="#home" class="footer__back">
+      <span>Back to top</span>
+      <span aria-hidden="true">↑</span>
+    </a>
+  </footer>
+
+  <script>
+    /* ── 커스텀 커서 ── */
+    const cursor = document.getElementById('cursor');
+    const hoverTargets = 'a, .work-item, .skill-tag, .contact__link-item';
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, .work-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+    });
+
+    /* ── 스크롤 → 내비 배경 ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── 활성 nav 링크 ── */
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.nav-link[data-section="${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    /* ── Reveal on scroll ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>
